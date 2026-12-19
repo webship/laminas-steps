@@ -268,6 +268,8 @@ project of type `php` (the framework has no DDEV type of its own), PHP 8.4, Mari
 4. the accounts, through `bin/webship-test-users.php` (the password goes in a file only its owner reads);
 5. production mode (`composer development-disable`, the merged config cached).
 
+The test app ships in the npm package too (`site/`): the Webship Workspace's builder takes it from there.
+
 Settings: `PROJECT_NAME`, `SITE_DIR`, `PHP_VERSION`, `SKELETON_VERSION`, `ACCOUNT_PASSWORD`, `ENVIRONMENT`
 (`development` for the debug page), `MEMORY_LIMIT`; `ACCOUNTS_ONLY=1` makes the accounts again, `COUNTS_ONLY=1` prints
 what the app holds.
