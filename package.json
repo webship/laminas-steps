@@ -6,6 +6,7 @@
   "files": [
     "tests/step-definitions/",
     "tests/features/",
+    "site/",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",

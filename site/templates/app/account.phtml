@@ -1,0 +1,18 @@
+<?php
+$this->headTitle('Your account');
+$user = $this->user;
+$details = $user->getDetails();
+?>
+
+<h1>Your account</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Username</dt>
+    <dd class="col-sm-9" data-account="username"><?= $this->escapeHtml($user->getIdentity()) ?></dd>
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9"><?= $this->escapeHtml($details['display_name'] ?? '') ?></dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9"><?= $this->escapeHtml($details['email'] ?? '') ?></dd>
+    <dt class="col-sm-3">Roles</dt>
+    <dd class="col-sm-9" data-account="roles"><?= $this->escapeHtml(implode(', ', iterator_to_array((function () use ($user) { yield from $user->getRoles(); })(), false))) ?></dd>
+</dl>

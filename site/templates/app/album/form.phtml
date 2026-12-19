@@ -1,0 +1,43 @@
+<?php
+$title = $this->id ? 'Edit album' : 'Add new album';
+$this->headTitle($title);
+
+$form = $this->form;
+$form->setAttribute('action', $this->id ? $this->url('album.edit', ['id' => $this->id]) : $this->url('album.add'));
+$form->prepare();
+
+$albumTitle = $form->get('title');
+$albumTitle->setAttribute('class', 'form-control');
+$albumTitle->setAttribute('placeholder', 'Album title');
+
+$artist = $form->get('artist');
+$artist->setAttribute('class', 'form-control');
+$artist->setAttribute('placeholder', 'Artist');
+
+$submit = $form->get('submit');
+$submit->setAttribute('class', 'btn btn-primary');
+?>
+<h1><?= $this->escapeHtml($title) ?></h1>
+
+<?php if ($this->error) : ?>
+    <div class="alert alert-danger" role="alert"><?= $this->escapeHtml($this->error) ?></div>
+<?php endif; ?>
+
+<?= $this->form()->openTag($form) ?>
+<?= $this->formHidden($form->get('id')) ?>
+<?= $this->formHidden($form->get('__csrf')) ?>
+
+<div class="form-group">
+    <?= $this->formLabel($albumTitle) ?>
+    <?= $this->formElement($albumTitle) ?>
+    <?= $this->formElementErrors()->render($albumTitle, ['class' => 'help-block']) ?>
+</div>
+
+<div class="form-group">
+    <?= $this->formLabel($artist) ?>
+    <?= $this->formElement($artist) ?>
+    <?= $this->formElementErrors()->render($artist, ['class' => 'help-block']) ?>
+</div>
+
+<?= $this->formSubmit($submit) ?>
+<?= $this->form()->closeTag() ?>
